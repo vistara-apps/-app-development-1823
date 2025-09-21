@@ -1,38 +1,28 @@
 import React, { useState } from 'react';
 import AppShell from './components/AppShell';
-import Header from './components/Header';
-import DiscoverPage from './pages/DiscoverPage';
-import SearchPage from './pages/SearchPage';
-import CreatePage from './pages/CreatePage';
-import ProfilePage from './pages/ProfilePage';
+import DiscoverView from './views/DiscoverView';
+import BuilderView from './views/BuilderView';
+import ProfileView from './views/ProfileView';
 
 function App() {
-  const [activeTab, setActiveTab] = useState('discover');
+  const [currentView, setCurrentView] = useState('discover');
 
-  const getPageTitle = () => {
-    switch (activeTab) {
-      case 'discover': return 'TipSpark';
-      case 'search': return 'Search';
-      case 'create': return 'Create';
-      case 'profile': return 'Profile';
-      default: return 'TipSpark';
-    }
-  };
-
-  const renderPage = () => {
-    switch (activeTab) {
-      case 'discover': return <DiscoverPage />;
-      case 'search': return <SearchPage />;
-      case 'create': return <CreatePage />;
-      case 'profile': return <ProfilePage />;
-      default: return <DiscoverPage />;
+  const renderView = () => {
+    switch (currentView) {
+      case 'discover':
+        return <DiscoverView />;
+      case 'builder':
+        return <BuilderView />;
+      case 'profile':
+        return <ProfileView />;
+      default:
+        return <DiscoverView />;
     }
   };
 
   return (
-    <AppShell activeTab={activeTab} onTabChange={setActiveTab}>
-      <Header title={getPageTitle()} />
-      {renderPage()}
+    <AppShell currentView={currentView} onViewChange={setCurrentView}>
+      {renderView()}
     </AppShell>
   );
 }

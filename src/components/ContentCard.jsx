@@ -1,109 +1,106 @@
 import React, { useState } from 'react';
-import { Heart, ExternalLink, Zap } from 'lucide-react';
-import { usePaymentContext } from '../hooks/usePaymentContext';
-import ButtonPrimary from './ButtonPrimary';
+import { Heart, Zap, ExternalLink, Calendar } from 'lucide-react';
 import TipInputForm from './TipInputForm';
+import { mockCreators } from '../data/mockData';
 
-const ContentCard = ({ content, creator, variant = 'tipable' }) => {
+const ContentCard = ({ content, variant = 'tipable' }) => {
   const [showTipForm, setShowTipForm] = useState(false);
-  const [tipped, setTipped] = useState(false);
-  const { createSession } = usePaymentContext();
+  const [liked, setLiked] = useState(false);
+  
+  const creator = mockCreators.find(c => c.id === content.creatorId);
 
-  const handleTip = async (amount) => {
-    try {
-      await createSession(`$${amount}`);
-      setTipped(true);
-      setShowTipForm(false);
-    } catch (error) {
-      console.error('Tip failed:', error);
-      alert('Tip failed: ' + error.message);
-    }
+  const handleTipSuccess = () => {
+    setShowTipForm(false);
+    // Handle successful tip
   };
 
   return (
-    <div className="bg-surface rounded-lg shadow-card overflow-hidden animate-fade-in">
-      {/* Content Preview */}
-      <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 relative overflow-hidden">
+    <div className="card-surface p-4 sm:p-6 animate-fade-in">
+      {/* Creator Header */}
+      <div className="flex items-center gap-3 mb-4">
+        <img 
+          src={creator?.profilePicUrl} 
+          alt={creator?.channelName}
+          className="w-10 h-10 rounded-full object-cover"
+        />
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-sm truncate">{creator?.channelName}</h3>
+          <p className="text-text/70 text-xs">@{creator?.farcasterId}</p>
+        </div>
+        {creator?.verified && (
+          <div className="w-5 h-5 bg-primary rounded-full flex items-center justify-center">
+            <span className="text-bg text-xs">✓</span>
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="mb-4">
         <img 
           src={content.contentUrl} 
           alt={content.title}
-          className="w-full h-full object-cover"
+          className="w-full h-48 sm:h-56 object-cover rounded-md mb-3"
         />
-        {content.contentType === 'audio' && (
-          <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-            <div className="w-16 h-16 rounded-full bg-primary/30 flex items-center justify-center">
-              <div className="w-0 h-0 border-l-8 border-l-primary border-y-6 border-y-transparent ml-1"></div>
-            </div>
-          </div>
-        )}
+        <h4 className="font-semibold text-base sm:text-lg mb-2">{content.title}</h4>
+        <p className="text-text/80 text-sm leading-relaxed">{content.description}</p>
       </div>
 
-      {/* Content Info */}
-      <div className="p-4 space-y-3">
-        <div className="flex items-start justify-between">
-          <div className="flex-1 min-w-0">
-            <h3 className="text-lg font-semibold text-text truncate">
-              {content.title}
-            </h3>
-            <p className="text-sm text-text/70 mt-1 line-clamp-2">
-              {content.description}
-            </p>
-          </div>
-          <button className="ml-2 p-2 text-text/60 hover:text-primary transition-colors">
-            <ExternalLink size={16} />
+      {/* Stats */}
+      <div className="flex items-center gap-4 mb-4 text-text/70 text-xs">
+        <div className="flex items-center gap-1">
+          <Calendar className="w-4 h-4" />
+          <span>{new Date(content.creationDate).toLocaleDateString()}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <Zap className="w-4 h-4" />
+          <span>{content.tips} tips</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <span className="text-accent">Ξ{content.totalTipped}</span>
+        </div>
+      </div>
+
+      {/* Actions */}
+      {variant === 'tipable' && (
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setLiked(!liked)}
+            className={`flex items-center gap-2 px-3 py-2 rounded-md transition-colors ${
+              liked ? 'text-red-400 bg-red-400/10' : 'text-text/70 hover:text-text hover:bg-surface'
+            }`}
+          >
+            <Heart className={`w-4 h-4 ${liked ? 'fill-current' : ''}`} />
+            <span className="text-sm">Like</span>
           </button>
+
+          <button
+            onClick={() => setShowTipForm(true)}
+            className="btn-primary flex items-center gap-2 flex-1 justify-center text-sm"
+          >
+            <Zap className="w-4 h-4" />
+            <span>Tip Creator</span>
+          </button>
+
+          <a 
+            href={content.embedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 rounded-md text-text/70 hover:text-text hover:bg-surface transition-colors"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </a>
         </div>
+      )}
 
-        {/* Creator Info */}
-        <div className="flex items-center space-x-3">
-          <img 
-            src={creator.profilePicUrl} 
-            alt={creator.channelName}
-            className="w-8 h-8 rounded-full"
-          />
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-text truncate">
-              {creator.channelName}
-            </p>
-            <p className="text-xs text-text/60">
-              {creator.verified && '✓ '}{content.tips} tips • {content.totalTipped}
-            </p>
-          </div>
-        </div>
-
-        {/* Actions */}
-        {variant === 'tipable' && (
-          <div className="flex items-center space-x-2 pt-2">
-            {!tipped ? (
-              <>
-                <ButtonPrimary
-                  onClick={() => setShowTipForm(true)}
-                  className="flex-1"
-                  disabled={showTipForm}
-                >
-                  <Zap size={16} className="mr-2" />
-                  Tip Creator
-                </ButtonPrimary>
-                <button className="p-2 text-text/60 hover:text-red-400 transition-colors">
-                  <Heart size={20} />
-                </button>
-              </>
-            ) : (
-              <div className="flex-1 text-center py-2 text-accent font-medium">
-                ✨ Tip sent successfully!
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Tip Form */}
-        {showTipForm && (
-          <TipInputForm
-            onTip={handleTip}
-            onCancel={() => setShowTipForm(false)}
-          />
-        )}
-      </div>
+      {/* Tip Form Modal */}
+      {showTipForm && (
+        <TipInputForm
+          content={content}
+          creator={creator}
+          onClose={() => setShowTipForm(false)}
+          onSuccess={handleTipSuccess}
+        />
+      )}
     </div>
   );
 };

@@ -1,119 +1,77 @@
-export const mockUsers = [
-  {
-    farcasterId: "1",
-    walletAddress: "0x1234...5678",
-    bio: "Digital artist creating generative art",
-    profilePicUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop&crop=face",
-    createdAt: "2024-01-15",
-  },
-  {
-    farcasterId: "2", 
-    walletAddress: "0x5678...9abc",
-    bio: "Music producer and sound designer",
-    profilePicUrl: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop&crop=face",
-    createdAt: "2024-01-20",
-  },
-  {
-    farcasterId: "3",
-    walletAddress: "0x9abc...def0",
-    bio: "Writer sharing daily thoughts and stories",
-    profilePicUrl: "https://images.unsplash.com/photo-1494790108755-2616b612b789?w=100&h=100&fit=crop&crop=face",
-    createdAt: "2024-02-01",
-  }
-];
-
 export const mockCreators = [
   {
-    userId: "1",
-    channelName: "ArtFlow",
-    description: "Exploring the intersection of AI and creativity",
-    socialLinks: ["@artflow", "artflow.eth"],
+    id: 1,
+    userId: 'creator1',
+    farcasterId: 'alice.eth',
+    channelName: 'Alice Creates',
+    description: 'Digital art and NFT creator',
+    profilePicUrl: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
+    walletAddress: '0x1234...5678',
     verified: true,
+    socialLinks: ['@alice_creates'],
+    followers: 1250
   },
   {
-    userId: "2",
-    channelName: "SoundWaves",
-    description: "Electronic music for the metaverse",
-    socialLinks: ["@soundwaves", "sound.eth"],
+    id: 2,
+    userId: 'creator2', 
+    farcasterId: 'bob.base',
+    channelName: 'Bob Builds',
+    description: 'Web3 developer and educator',
+    profilePicUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+    walletAddress: '0x5678...9012',
     verified: true,
+    socialLinks: ['@bob_builds'],
+    followers: 892
   },
   {
-    userId: "3",
-    channelName: "DailyThoughts",
-    description: "Micro-stories and philosophical musings",
-    socialLinks: ["@dailythoughts"],
+    id: 3,
+    userId: 'creator3',
+    farcasterId: 'carol.crypto',
+    channelName: 'Carol Codes',
+    description: 'Smart contract auditor',
+    profilePicUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+    walletAddress: '0x9012...3456',
     verified: false,
+    socialLinks: ['@carol_codes'],
+    followers: 567
   }
 ];
 
-export const mockContentItems = [
+export const mockContent = [
   {
-    id: "1",
-    creatorId: "1",
-    contentUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=300&fit=crop",
-    contentType: "image",
-    title: "Neon Dreams #42",
-    description: "Latest piece in my cyberpunk series exploring digital consciousness",
-    creationDate: "2024-01-22",
-    embedUrl: "https://opensea.io/assets/1",
+    id: 1,
+    creatorId: 1,
+    title: 'NFT Collection Launch',
+    description: 'Excited to share my latest digital art collection!',
+    contentType: 'image',
+    contentUrl: 'https://images.unsplash.com/photo-1634973357973-f2ed2657db3c?w=400&h=300&fit=crop',
+    embedUrl: 'https://opensea.io/collection/alice-art',
+    creationDate: '2024-01-15',
+    tips: 24,
+    totalTipped: 0.15
+  },
+  {
+    id: 2,
+    creatorId: 2,
+    title: 'Web3 Tutorial Series',
+    description: 'Learn how to build your first dApp from scratch',
+    contentType: 'video',
+    contentUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop',
+    embedUrl: 'https://youtube.com/watch?v=example',
+    creationDate: '2024-01-14',
+    tips: 18,
+    totalTipped: 0.08
+  },
+  {
+    id: 3,
+    creatorId: 3,
+    title: 'Smart Contract Security Guide',
+    description: 'Essential security practices for smart contract development',
+    contentType: 'article',
+    contentUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop',
+    embedUrl: 'https://medium.com/@carol/security-guide',
+    creationDate: '2024-01-13',
     tips: 12,
-    totalTipped: "0.045 ETH"
-  },
-  {
-    id: "2", 
-    creatorId: "2",
-    contentUrl: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop",
-    contentType: "audio",
-    title: "Midnight Bass Drop",
-    description: "Heavy bass track perfect for late night coding sessions",
-    creationDate: "2024-01-21",
-    embedUrl: "https://soundcloud.com/track/2",
-    tips: 8,
-    totalTipped: "0.032 ETH"
-  },
-  {
-    id: "3",
-    creatorId: "3", 
-    contentUrl: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=300&fit=crop",
-    contentType: "text",
-    title: "On Digital Solitude",
-    description: "A reflection on finding peace in our hyperconnected world",
-    creationDate: "2024-01-20",
-    embedUrl: "https://mirror.xyz/post/3",
-    tips: 15,
-    totalTipped: "0.058 ETH"
-  },
-  {
-    id: "4",
-    creatorId: "1",
-    contentUrl: "https://images.unsplash.com/photo-1534312527009-56c7016453e6?w=400&h=300&fit=crop",
-    contentType: "image", 
-    title: "Abstract Flow #7",
-    description: "Generative art piece exploring fluid dynamics",
-    creationDate: "2024-01-19",
-    embedUrl: "https://opensea.io/assets/4",
-    tips: 6,
-    totalTipped: "0.021 ETH"
-  }
-];
-
-export const mockTips = [
-  {
-    tipId: "1",
-    tipsterUserId: "2",
-    contentItemId: "1", 
-    amount: "0.005",
-    currency: "ETH",
-    transactionHash: "0xabc123...",
-    timestamp: "2024-01-22T10:30:00Z"
-  },
-  {
-    tipId: "2",
-    tipsterUserId: "3",
-    contentItemId: "2",
-    amount: "0.008", 
-    currency: "ETH",
-    transactionHash: "0xdef456...",
-    timestamp: "2024-01-21T15:45:00Z"
+    totalTipped: 0.05
   }
 ];

@@ -13,17 +13,18 @@ export default {
         primary: 'hsl(210, 85%, 72%)',
         surface: 'hsl(210, 35%, 15%)',
       },
-      borderRadius: {
-        'lg': '16px',
-        'md': '10px',
-        'sm': '6px',
-      },
       spacing: {
         'xs': '4px',
-        'sm': '8px',
+        'sm': '8px', 
         'md': '12px',
         'lg': '20px',
         'xl': '32px',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
       },
       boxShadow: {
         'card': '0 4px 12px hsla(210, 85%, 72%, 0.15)',
@@ -39,7 +40,7 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '0%': { transform: 'translateY(10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
       },
